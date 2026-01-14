@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JMaximo Lavanderia - Serviços Profissionais de Limpeza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #ffffff;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(11,28,45,0.95) 0%, rgba(11,28,45,0.98) 100%);
+            color: #ffffff;
+            padding: 60px 20px 50px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid #6faed9;
+        }
+
+        .header-logo-container {
+            background: white;
+            display: inline-block;
+            padding: 25px 40px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .header-logo {
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        header p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3em;
+            font-weight: 300;
+            color: #ffffff;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            padding: 70px 20px;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #0b1c2d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-subtitle {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            font-size: 1.15em;
+            font-weight: 300;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .divider {
+            width: 80px;
+            height: 4px;
+            background: #6faed9;
+            margin: 20px auto 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(11,28,45,0.12);
+            transition: all 0.4s ease;
+            border: 2px solid #e8e8e8;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(111,174,217,0.3);
+            border-color: #6faed9;
+        }
+
+        .service-header {
+            background: linear-gradient(135deg, #0b1c2d 0%, #1a3a52 100%);
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(111,174,217,0.1) 0%, transparent 70%);
+        }
+
+        .service-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3em;
+            font-weight: 700;
+            color: #6faed9;
+            opacity: 0.3;
+            position: relative;
+        }
+
+        .service-content {
+            padding: 30px;
+            background: #ffffff;
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #0b1c2d;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .service-card p {
+            font-family: 'Poppins', sans-serif;
+            color: #666;
+            line-height: 1.9;
+            font-weight: 300;
+            font-size: 0.98em;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #0b1c2d 0%, #1a3a52 100%);
+            color: #ffffff;
+        }
+
+        .contact-section .section-title {
+            color: #ffffff;
+        }
+
+        .contact-section .section-subtitle {
+            color: #ffffff;
+            opacity: 0.9;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(111,174,217,0.4);
+            border-color: #6faed9;
+        }
+
+        .contact-icon {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contact-icon svg {
+            width: 70px;
+            height: 70px;
+        }
+
+        .contact-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: #0b1c2d;
+            margin-bottom: 12px;
+            font-size: 1.35em;
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            font-family: 'Poppins', sans-serif;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            font-weight: 300;
+        }
+
+        .contact-card a {
+            font-family: 'Poppins', sans-serif;
+            color: #6faed9;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05em;
+            transition: color 0.3s ease;
+            display: inline-block;
+        }
+
+        .contact-card a:hover {
+            color: #0b1c2d;
+        }
+
+        .cta-button {
+            font-family: 'Montserrat', sans-serif;
+            display: inline-block;
+            background: #6faed9;
+            color: #ffffff;
+            padding: 18px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-top: 40px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(111,174,217,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: #0b1c2d;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(11,28,45,0.5);
+        }
+
+        footer {
+            background: #0b1c2d;
+            color: #ffffff;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 3px solid #6faed9;
+        }
+
+        .footer-logo-container {
+            background: white;
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo {
+            width: 150px;
+            height: auto;
+        }
+
+        footer p {
+            font-family: 'Poppins', sans-serif;
+            margin: 10px 0;
+            font-weight: 300;
+        }
+
+        footer strong {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: #6faed9;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #6faed9 0%, #5a9bc4 100%);
+            color: #ffffff;
+            padding: 45px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 10px 35px rgba(111,174,217,0.3);
+        }
+
+        .highlight-box h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .highlight-box p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15em;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 50px 20px 40px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-logo {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 style="font-family: 'Montserrat', sans-serif; font-size: 3.5em; font-weight: 700; color: #ffffff; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 3px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);">
+            Lavanderia <span style="color: #6faed9;">JMaximo</span>
+        </h1>
+        <p>Serviços Profissionais de Limpeza e Cuidado</p>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="divider"></div>
+            <p class="section-subtitle">Soluções completas em lavanderia com tecnologia de ponta e equipe especializada para cuidar das suas roupas e ambientes</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">01</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Lavagem de Roupas</h3>
+                        <p>Tratamento especializado para todas as peças do seu guarda-roupa. Utilizamos produtos de alta qualidade que preservam cores, tecidos e garantem higienização completa.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">02</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Lavagem de Estofados</h3>
+                        <p>Higienização profunda de sofás, poltronas e cadeiras com tecnologia que elimina ácaros, bactérias e odores, devolvendo o frescor aos seus móveis.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">03</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Lavagem de Tapetes</h3>
+                        <p>Limpeza profissional que remove manchas resistentes e sujeira acumulada, restaurando as cores originais e prolongando a vida útil dos seus tapetes.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">04</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Persianas e Cortinas</h3>
+                        <p>Tratamento delicado e especializado para todos os tipos de cortinas e persianas, respeitando as características de cada tecido e material.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">05</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Passadoria</h3>
+                        <p>Serviço de passadoria profissional com acabamento impecável. Suas peças ficam perfeitamente alinhadas e prontas para uso imediato.</p>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-number">06</div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Tingimento</h3>
+                        <p>Renove suas peças favoritas com tingimento profissional. Técnicas avançadas que garantem cores uniformes e duradouras em diversos tipos de tecido.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Excelência e Compromisso</h3>
+                <p>Equipamentos de última geração, produtos certificados e equipe qualificada garantem os melhores resultados para você. Sua satisfação é nossa prioridade.</p>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#contato" class="cta-button" onclick="document.getElementById('contato').scrollIntoView({behavior: 'smooth'}); return false;">Solicite seu Orçamento</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section contact-section" id="contato">
+        <div class="container">
+            <h2 class="section-title">Entre em Contato</h2>
+            <div class="divider" style="background: #6faed9;"></div>
+            <p class="section-subtitle">Nossa equipe está pronta para atendê-lo. Faça seu orçamento sem compromisso e conheça nossas soluções personalizadas.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="#25D366">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <p>Atendimento rápido e direto</p>
+                    <a href="https://wa.me/5521964807881" target="_blank">(21) 96480-7881</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="url(#instagram-gradient)">
+                            <defs>
+                                <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#FDD652"/>
+                                    <stop offset="25%" style="stop-color:#F58444"/>
+                                    <stop offset="50%" style="stop-color:#E93E66"/>
+                                    <stop offset="75%" style="stop-color:#A43DD1"/>
+                                    <stop offset="100%" style="stop-color:#5251A7"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </div>
+                    <h3>Instagram</h3>
+                    <p>Acompanhe nosso trabalho</p>
+                    <a href="https://instagram.com/jmaximolavanderias" target="_blank">@jmaximolavanderias</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="#6faed9">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                        </svg>
+                    </div>
+                    <h3>Telefone</h3>
+                    <p>Ligue para nossa central</p>
+                    <a href="tel:+552135477697">(21) 3547-7697</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24" fill="#6faed9">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <h3>Endereço</h3>
+                    <p>Visite nossa unidade</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+da+Justiça+247+Vila+da+Penha+Rio+de+Janeiro" target="_blank">
+                        Rua da Justiça, 247<br>Vila da Penha - RJ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 style="font-family: 'Montserrat', sans-serif; font-size: 1.8em; font-weight: 700; color: #ffffff; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 2px;">
+            Lavanderia <span style="color: #6faed9;">JMaximo</span>
+        </h2>
+        <p><strong>JMAXIMO LAVANDERIA</strong></p>
+        <p>Todos os direitos reservados © 2026</p>
+        <p>Qualidade, confiança e profissionalismo em cada serviço</p>
+    </footer>
+</body>
+</html>
